@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>AgriAfrica field and sunrise mark</title>
+  <rect width="64" height="64" rx="17" fill="#d8ff72"/>
+  <circle cx="43" cy="19" r="5" fill="#18372b"/>
+  <path d="M13 35c12-8 22-9 37-5M13 43c12-8 22-9 37-5M13 51c12-8 22-9 37-5" fill="none" stroke="#18372b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M17 24c4-6 10-8 16-7-2 6-7 10-15 10" fill="#18372b"/>
+</svg>
