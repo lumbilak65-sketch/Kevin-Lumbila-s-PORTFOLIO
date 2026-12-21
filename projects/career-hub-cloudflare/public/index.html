@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f6f5">
+  <title>Career Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">↗</span><span><b>Career Studio</b><small>Your next chapter starts here.</small></span></a>
+      <nav id="navigation" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview">▦ <span>Overview</span></button>
+        <button class="nav-item" data-page="profile">◎ <span>My profile</span></button>
+        <button class="nav-item" data-page="resumes">▤ <span>Résumé vault</span></button>
+        <button class="nav-item" data-page="jobs">◉ <span>Incoming jobs</span></button>
+        <button class="nav-item" data-page="assisted">✓ <span>Assisted apply</span></button>
+        <button class="nav-item" data-page="shortlist">⌕ <span>Job shortlist</span></button>
+        <button class="nav-item" data-page="candidate">↗ <span>Candidate page</span></button>
+        <button class="nav-item" data-page="applications">▣ <span>Application studio</span></button>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span> Private workspace <small>Independent deployment</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button id="menu" class="mobile-menu" aria-label="Open menu">☰</button><div><small>MY WORKSPACE / <span id="crumb">OVERVIEW</span></small></div><span class="private-pill">● Private to you</span></header>
+      <section id="content" class="content"><div class="loading">Loading your workspace…</div></section>
+      <footer>CAREER STUDIO / PRIVATE WORKSPACE</footer>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
