@@ -12,7 +12,7 @@
     {
       "binding": "DB",
       "database_name": "career-studio-db",
-      "database_id": "REPLACE_WITH_YOUR_CLOUDFLARE_D1_DATABASE_ID"
+      "database_id": "fc7cd7a7-3130-4871-9f7c-9a36f81d54e0"
     }
   ],
   "triggers": {
