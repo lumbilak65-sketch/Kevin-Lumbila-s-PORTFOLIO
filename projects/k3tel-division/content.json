@@ -1,0 +1,185 @@
+{
+ "v": 1,
+ "rev": 1,
+ "colors": {
+  "bar": "#ffd21c",
+  "page": "#f1f1ef"
+ },
+ "order": [
+  "looks",
+  "all",
+  "story",
+  "faq"
+ ],
+ "hide": [],
+ "pieces": [
+  {
+   "id": "plaid-jacket",
+   "type": "spin",
+   "k": "plaid-jacket",
+   "n": "K3 Plaid Jacket",
+   "c": "Navy / Red / Yellow",
+   "w": 1056,
+   "h": 1138,
+   "t": "Hooded plaid jacket with the K3 star traced in yellow piping from the chest to the cuffs."
+  },
+  {
+   "id": "blue-tracksuit",
+   "type": "photo",
+   "n": "Division Tracksuit",
+   "c": "Blue / Black",
+   "photos": [
+    "look-duo.webp",
+    "look-pillar.webp"
+   ],
+   "sw": [
+    "#1f63b5",
+    "#0c0c14"
+   ],
+   "t": "Blue tracksuit with contrasting panel lines and the K3 emblem on the chest."
+  },
+  {
+   "id": "navy-jacket",
+   "type": "spin",
+   "k": "navy-jacket",
+   "n": "K3 Navy Jacket",
+   "c": "Navy / White",
+   "w": 1000,
+   "h": 1198,
+   "t": "Hooded jacket in deep navy with oversized K3 line work."
+  },
+  {
+   "id": "striped-shirt",
+   "type": "photo",
+   "n": "Chrome Stripe Shirt",
+   "c": "Red / White",
+   "photos": [
+    "look-stairs.webp"
+   ],
+   "sw": [
+    "#c21a2c",
+    "#f5f5f2"
+   ],
+   "t": "Striped shirt with the chrome K3TEL emblem and Division lettering across the back."
+  },
+  {
+   "id": "plaid-pants",
+   "type": "spin",
+   "k": "plaid-pants",
+   "n": "K3 Plaid Pants",
+   "c": "Navy / Red / Yellow",
+   "w": 680,
+   "h": 1268,
+   "bottom": true,
+   "t": "Wide plaid pants with K3 side panels framed in yellow piping."
+  },
+  {
+   "id": "black-tracksuit",
+   "type": "photo",
+   "n": "Division Tracksuit",
+   "c": "Black / White",
+   "photos": [
+    "look-pillar.webp",
+    "look-duo.webp"
+   ],
+   "sw": [
+    "#121214",
+    "#f5f5f2"
+   ],
+   "t": "Black hooded set with contrasting stripes and Division artwork down the leg."
+  },
+  {
+   "id": "green-stripe",
+   "type": "photo",
+   "n": "Chrome Stripe Shirt",
+   "c": "Green / Black",
+   "photos": [
+    "look-green.webp"
+   ],
+   "sw": [
+    "#0b9a4e",
+    "#101010"
+   ],
+   "t": "The chrome emblem and Division lettering on green and black stripes."
+  }
+ ],
+ "looks": [
+  {
+   "id": "duo",
+   "src": "look-duo.webp",
+   "a": "Black and blue Division tracksuits in front of a painted wall",
+   "s": [
+    [
+     "black-tracksuit",
+     0.36,
+     0.63
+    ],
+    [
+     "blue-tracksuit",
+     0.76,
+     0.72
+    ]
+   ]
+  },
+  {
+   "id": "pillar",
+   "src": "look-pillar.webp",
+   "a": "Blue and black Division tracksuits by a concrete pillar",
+   "s": [
+    [
+     "blue-tracksuit",
+     0.37,
+     0.66
+    ],
+    [
+     "black-tracksuit",
+     0.62,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "stairs",
+   "src": "look-stairs.webp",
+   "a": "Red and white Chrome Stripe shirt from behind on a staircase",
+   "s": [
+    [
+     "striped-shirt",
+     0.34,
+     0.64
+    ]
+   ]
+  }
+ ],
+ "text": {
+  "bar": [
+   "K3TEL DIVISION",
+   "EST. 1975",
+   "BUILT FROM LEGACY",
+   "MADE FOR THE FUTURE"
+  ],
+  "looksTitle": "Worn by us.",
+  "looksNote": "Tap a photo to zoom in and see each piece.",
+  "status": "Release date, price and sizes to be announced",
+  "storyTitle": "Ketel was my father’s middle name.",
+  "story": "Since his passing, creating this brand has become my way of keeping a part of him alive and carrying his name into the future. Every design, every collection and every idea represents something bigger than fashion.\n\nEST. 1975 marks the year my father was born. It’s a reminder of where this all comes from and the legacy behind the name.",
+  "storyEnd": "Built from legacy. Made for the future.",
+  "storyImg": "board.webp",
+  "faqTitle": "Before the release",
+  "faq": [
+   [
+    "When does the collection release?",
+    "The collection is in development. Release dates and final availability have not been announced."
+   ],
+   [
+    "Can I place an order?",
+    "Not yet. This is a preview of the collection. You can save pieces while you look around, but no orders or payments are being accepted."
+   ],
+   [
+    "What about prices, sizes and delivery?",
+    "Prices, sizes, materials, delivery regions and return terms will be published before orders open."
+   ]
+  ],
+  "footer": "More than clothing. A legacy that lives on."
+ }
+}
