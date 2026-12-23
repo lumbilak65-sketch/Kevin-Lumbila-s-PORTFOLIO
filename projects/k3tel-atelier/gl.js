@@ -64,7 +64,7 @@ export class Stage{
   this.O.update(dt);if(this.dirty){this.dirty=false;this.draw()}}
  draw(){const q=this.cam.position.clone().sub(this.O.target),y=Math.atan2(q.x,q.z)*.92;if(Math.abs(y-(this.ly??9))>.004||this.shadow){this.ly=y;this.shadow=false;this.rig.rotation.y=y;this.R.shadowMap.needsUpdate=true}this.R.render(this.S,this.cam)}
  async load(meta){if(this.cache.has(meta.id))return this.cache.get(meta.id);
-  const ph=meta.photo,get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.json()});const[M,D]=await Promise.all([get('shape-'+meta.mesh+'.json'),get('art-'+meta.id+'.json')]);
+  const ph=meta.photo,get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.json()});const[M,D]=await Promise.all([get('shape-'+meta.mesh+'.json'),get('art-'+(meta.art||meta.id)+'.json')]);
   const[nf,nb,pf,pb,F,B,L]=await Promise.all([img(D.fn),img(D.bn),img(D.fp),img(D.bp),ph&&img(D.f),ph&&img(D.b),ph&&img(D.l)]);
   const pid={};for(const[s,i]of[['f',pf],['b',pb]]){const d=px(i,meta.W,meta.H),o=new Uint8Array(meta.W*meta.H);for(let k=0;k<o.length;k++)o[k]=Math.round(d[k*4]/10);pid[s]=o}
   const A={M,n:{f:nf,b:nb},pid};if(ph){A.photo={f:F,b:B};A.lining=L;A.trim={};for(const[s,i]of[['f',nf],['b',nb]]){const c=mk(meta.W,meta.H),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0,c.width,c.height);const d=g.getImageData(0,0,c.width,c.height),a=d.data;for(let k=0;k<a.length;k+=4){a[k+3]=clamp((a[k+2]-140)*4,0,255);a[k]=a[k+1]=a[k+2]=0}g.putImageData(d,0,0);A.trim[s]=c}}
