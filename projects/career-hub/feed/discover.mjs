@@ -62,17 +62,6 @@ async function ashby(board) {
   });
 }
 
-async function muse() {
-  const out = [], q = cfg.muse;
-  const base = 'https://www.themuse.com/api/public/jobs?descending=true&' + q.categories.map(c => 'category=' + encodeURIComponent(c)).join('&') + '&' + q.locations.map(l => 'location=' + encodeURIComponent(l)).join('&');
-  for (let page = 1; page <= q.pages; page++) {
-    const r = await get(`${base}&page=${page}`);
-    for (const j of r.results || []) out.push(shape({ id: `mu-${j.id}`, title: j.name, company: j.company?.name, places: (j.locations || []).map(l => l.name), posted: j.publication_date, url: j.refs?.landing_page, html: j.contents, source: 'The Muse' }));
-    if (page >= (r.page_count || 0)) break;
-  }
-  return out;
-}
-
 async function himalayas() {
   const out = [];
   for (const q of cfg.himalayas) {
@@ -130,7 +119,7 @@ const SOURCES = {
   Greenhouse: () => boards('Greenhouse', cfg.greenhouse, greenhouse),
   Lever: () => boards('Lever', cfg.lever, lever),
   Ashby: () => boards('Ashby', cfg.ashby, ashby),
-  'The Muse': muse, Himalayas: himalayas, Jobicy: jobicy, Remotive: remotive, 'Remote OK': remoteok,
+  Himalayas: himalayas, Jobicy: jobicy, Remotive: remotive, 'Remote OK': remoteok,
   ...(process.env.USAJOBS_KEY && process.env.USAJOBS_EMAIL ? { USAJOBS: usajobs } : {}),
 };
 

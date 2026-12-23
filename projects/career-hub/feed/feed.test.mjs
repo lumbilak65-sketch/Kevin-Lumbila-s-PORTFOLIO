@@ -26,6 +26,7 @@ test('pay is read from ranges only', () => {
 });
 test('places', () => {
   assert.deepEqual([placeOf(['Reston, VA']).dmv, placeOf(['Washington, DC']).dmv, placeOf(['Baltimore, Maryland']).dmv], [true, true, true]);
+  assert.equal(placeOf(['US-VA-Arlington']).dmv && placeOf(['US-VA-Arlington']).us, true);
   assert.equal(placeOf(['Seattle, Washington']).dmv, false);
   assert.equal(placeOf(['Remote - US']).us, true);
   assert.equal(placeOf(['Remote']).us, true);
