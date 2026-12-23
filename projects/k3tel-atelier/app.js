@@ -15,7 +15,8 @@ function fresh(m){if(m.preset)return ready4(m);const d={v:1,parts:{},fabric:m.ph
  if(m.id==='wind'){P(/Side|shoulder|centre/,'#101c40');P(/Zip/,'#ffd60a')}if(/zip|puffer|vest/.test(m.id))P(/Zip/,'#c4c7ce');if(m.id==='shorts'||m.id==='jogger')P(/stripe/,m.id==='shorts'?'#ffd60a':'#f4f2ea');if(m.id==='wide')P(/panel/,'#3a3226');if(m.id==='tote')P(/band/,'#101c40');return d}
 // garments that arrive with a finished design: every piece is an ordinary part fill or layer
 function ready4(m){const q=m.preset;return{v:1,parts:clone(q.parts),fabric:q.fabric,fab:{},base:q.base,threads:1,bump:1,shine:0,fuzz:0,lint:0,lintC:'#f4f2ea',lin:null,trim:null,art:true,layers:q.layers.map(l=>{const{subs,...o}=clone(l);return newLayer(l.t,subs?{...o,subs:typeof subs==='string'?clone(q[subs]):subs}:o)})}}
-function getDoc(id){const m=META.find(x=>x.id===id);let g=proj.g[id];if(!g)g=proj.g[id]={cur:0,pv:m.preset?.v,ways:[{name:m.preset?.name||'Original',doc:fresh(m)}]};else if(m.preset&&(g.pv||1)<m.preset.v){g.pv=m.preset.v;g.ways.push({name:m.preset.name,doc:fresh(m)});g.cur=g.ways.length-1} // a newer design joins as its own colorway, saved work stays
+const ways4=m=>[{name:m.preset.name||'Original',doc:fresh(m)},...(m.preset.ways||[]).map(w=>{const doc=fresh(m);for(const l of doc.layers)if(l.name.startsWith(w.match)){l.fill={t:'color',c:w.fill};l.stroke=w.stroke}return{name:w.name,doc}})];
+function getDoc(id){const m=META.find(x=>x.id===id);let g=proj.g[id];if(!g)g=proj.g[id]={cur:0,pv:m.preset?.v,ways:m.preset?ways4(m):[{name:'Original',doc:fresh(m)}]};else if(m.preset&&(g.pv||1)<m.preset.v){g.pv=m.preset.v;g.cur=g.ways.length;g.ways.push(...ways4(m))} // a newer design joins as its own colorway, saved work stays
  return g.ways[g.cur].doc}
 const newProject=(name='My collection')=>({id:uid()+uid(),name,active:'j1',wear:null,g:{},updated:Date.now()});
 
