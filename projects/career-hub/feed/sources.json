@@ -1,0 +1,22 @@
+{
+  "maxAgeDays": 7,
+  "titles": {
+    "IT support": "help ?desk|service ?desk|desk ?side|desktop (support|engineer|technician)|\\bIT (support|specialist|technician|analyst|associate|coordinator|operations|generalist|admin|administrator|engineer|systems)|technical support|tech support|(field|end.?user) (support|computing|service) ?(technician|engineer|specialist|analyst)?|support (technician|analyst|specialist)|information technology (specialist|technician|analyst)|corporate (IT|systems) engineer",
+    "Systems and access": "systems? (administrator|admin|support)|network (administrator|technician|operations|support|engineer)|\\bNOC\\b|\\bIAM\\b|identity (and|&) access|access management|endpoint (engineer|administrator|support|analyst)|(okta|jamf|intune|workspace) (administrator|admin|engineer)",
+    "Cloud": "cloud (support|operations|ops|engineer|administrator|admin|associate)|cloudops|dev ?ops|site reliability",
+    "Application support": "application support|applications? (administrator|analyst)|(product|customer|solutions?|platform|software) support (engineer|specialist|analyst)|support engineer",
+    "Web": "web (developer|designer)|front.?end (developer|engineer)|junior (software )?(developer|engineer)"
+  },
+  "excludeTitles": "\\b(director|head of|vice president|vp|chief|manager|president|intern|internship|sales|account executive|recruiter|nurse|therapist|clinical|accountant|payroll|legal|marketing|editor|fraud|benefits|billing|claims|patient)\\b",
+  "greenhouse": ["appian","expel","idme","virtru","dragos","axios","voxmedia","sweetgreen","optoro","morningconsult","eab","arcadia","cloudflare","datadog","gitlab","okta","mongodb","affirm","coinbase","robinhood","figma","discord","reddit","instacart","lyft","airbnb","pinterest","dropbox","twilio","elastic","brex","gusto","asana","scaleai","samsara","verkada","flexport","sofi","chime","carta","zscaler","axon","toast","duolingo","roblox","waymo","launchdarkly","vercel","fanduel","databricks","stripe","spacex","andurilindustries","peloton","squarespace","fastly","newrelic","pagerduty","sumologic","tanium","rubrik","purestorage","nuna","justworks","betterment","oscar","cargurus","tripadvisor","wayfair","hubspot","klaviyo","appliedintuition"],
+  "lever": ["palantir","spotify","veeva","jobgether","welocalize","gopuff","outreach","highspot","matchgroup","rover","binance","zoox","shieldai","cscgeneration-2","aledade","quizlet","3pillarglobal","netskope","saronic"],
+  "ashby": ["ramp","notion","linear","vanta","1password","replit","deel","zapier","plaid","cohere","benchling","docker","lemonade","kraken.com","sierra","snowflake","confluent","drata","posthog","supabase","render","modal","harvey","openstore","rippling","thrive-global","quora","multiverse","whoop","socure"],
+  "muse": {
+    "categories": ["Computer and IT", "Software Engineering", "Customer Service"],
+    "locations": ["Washington, DC", "Silver Spring, MD", "Bethesda, MD", "Rockville, MD", "Baltimore, MD", "Arlington, VA", "McLean, VA", "Reston, VA", "Herndon, VA", "Chantilly, VA", "Columbia, MD", "Annapolis Junction, MD", "Flexible / Remote"],
+    "pages": 5
+  },
+  "himalayas": ["help desk", "it support", "technical support", "systems administrator", "cloud support", "application support"],
+  "jobicy": ["supporting", "admin", "engineering", "dev"],
+  "minHoursBetween": { "Remotive": 6, "Jobicy": 3, "Himalayas": 3, "Remote OK": 2, "The Muse": 2 }
+}

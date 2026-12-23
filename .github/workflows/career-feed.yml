@@ -1,0 +1,49 @@
+name: Career Studio job feed
+
+# Checks public job APIs every hour and publishes jobs.json to the career-data branch.
+# Uses only GitHub's own runner and token: no paid services, no AI service, no secrets required.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'projects/career-hub/feed/**'
+      - '.github/workflows/career-feed.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: career-feed
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: projects/career-hub/feed
+      - name: Test
+        run: node --test projects/career-hub/feed/feed.test.mjs
+      - name: Get the last feed
+        run: |
+          mkdir out
+          git fetch --depth 1 origin career-data && git show FETCH_HEAD:jobs.json > previous.json || echo "No earlier feed"
+      - name: Check every source
+        env:
+          USAJOBS_KEY: ${{ secrets.USAJOBS_KEY }}
+          USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
+        run: node projects/career-hub/feed/discover.mjs out/jobs.json previous.json
+      - name: Publish
+        # The branch holds one commit that is replaced each time, so the repository does not grow.
+        run: |
+          cd out
+          git init -q -b career-data
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add jobs.json
+          git commit -qm "Job feed $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" career-data
