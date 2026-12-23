@@ -2,29 +2,18 @@
 // Working titles. Confirm final names, prices and sizes before launch.
 const G=[ // pieces with a full turn: w/h are the picture sizes in /img
  {id:'plaid-jacket',n:'K3 Plaid Jacket',c:'Navy / Red / Yellow',w:1056,h:1138,t:'Hooded plaid jacket with the K3 star traced in yellow piping from the chest to the cuffs.'},
- {id:'panther-jersey',n:'75 Panther Jersey',c:'Pink / Black',w:1004,h:1027,t:'Panther graphic on the front, chrome Division lettering and the web on the back. Design concept.'},
  {id:'navy-jacket',n:'K3 Navy Jacket',c:'Navy / White',w:1000,h:1198,t:'Hooded jacket in deep navy with oversized K3 line work.'},
- {id:'wave-jersey',n:'1975 Wave Jersey',c:'Blue / White',w:1004,h:1027,t:'Wave panels, the EST. 1975 web on the front and a jeweled emblem on the back. Design concept.'},
- {id:'zaire-60',n:'Zaire Leopard 60',c:'Red / Blue',w:1004,h:1027,set:'zaire',tag:'60',sw:'#d8262a,#2360b8',looks:['night','zaire','four'],t:'“Travail” over the number 60, with the leopard resting across the back. Generation Zaire.'},
- {id:'plaid-pants',n:'K3 Plaid Pants',c:'Navy / Red / Yellow',w:680,h:1268,pants:1,t:'Wide plaid pants with K3 side panels framed in yellow piping.'},
- {id:'zaire-6',n:'Zaire Peacock 6',c:'White / Blue',w:1004,h:1027,set:'zaire',tag:'6',sw:'#fafafa,#2360b8',looks:['justice'],t:'“Justice” over the number 6, with the peacock on the back. Generation Zaire.'}];
+ {id:'plaid-pants',n:'K3 Plaid Pants',c:'Navy / Red / Yellow',w:680,h:1268,pants:1,t:'Wide plaid pants with K3 side panels framed in yellow piping.'}];
 const F=[ // pieces shown in photographs
  {id:'blue-tracksuit',n:'Division Tracksuit',c:'Blue / Black',ph:['duo','pillar'],set:'track',tag:'Blue',sw:'#1f63b5,#0c0c14',t:'Blue tracksuit with contrasting panel lines and the K3 emblem on the chest.'},
- {id:'striped-shirt',n:'Chrome Stripe Shirt',c:'Red / White',ph:['stairs','arcade'],set:'stripe',tag:'Red',sw:'#c21a2c,#f5f5f2',t:'Striped shirt with the chrome K3TEL emblem and Division lettering across the back.'},
+ {id:'striped-shirt',n:'Chrome Stripe Shirt',c:'Red / White',ph:['stairs'],set:'stripe',tag:'Red',sw:'#c21a2c,#f5f5f2',t:'Striped shirt with the chrome K3TEL emblem and Division lettering across the back.'},
  {id:'black-tracksuit',n:'Division Tracksuit',c:'Black / White',ph:['pillar','duo'],set:'track',tag:'Black',sw:'#121214,#f5f5f2',t:'Black hooded set with contrasting stripes and Division artwork down the leg.'},
- {id:'zaire-97',n:'Zaire Okapi 97',c:'Green / Yellow / Red',ph:['zaire','rail','night'],set:'zaire',tag:'97',sw:'#1c8a5c,#f2a51d',t:'Green front, yellow back with the okapi, and the number 97. Generation Zaire.'},
  {id:'green-stripe',n:'Chrome Stripe Shirt',c:'Green / Black',ph:['green'],set:'stripe',tag:'Green',sw:'#0b9a4e,#101010',t:'The chrome emblem and Division lettering on green and black stripes.'}];
-const ALL=[];for(let i=0;i<7;i++){ALL.push(G[i]);if(F[i])ALL.push(F[i])}
+const ALL=[];for(let i=0;i<Math.max(G.length,F.length);i++){if(G[i])ALL.push(G[i]);if(F[i])ALL.push(F[i])}
 const L=[ // photographs: s = [piece, x, y] tap points
  {id:'duo',a:'Black and blue Division tracksuits in front of a painted wall',s:[['black-tracksuit',.36,.63],['blue-tracksuit',.76,.72]]},
- {id:'justice',a:'The Peacock 6 jersey from behind in a parking garage',s:[['zaire-6',.5,.6]]},
  {id:'pillar',a:'Blue and black Division tracksuits by a concrete pillar',s:[['blue-tracksuit',.37,.66],['black-tracksuit',.62,.3]]},
- {id:'night',a:'Green Okapi 97 and red Leopard 60 jerseys at night',s:[['zaire-97',.24,.62],['zaire-60',.68,.62]]},
- {id:'stairs',a:'Red and white Chrome Stripe shirt from behind on a staircase',s:[['striped-shirt',.34,.64]]},
- {id:'zaire',a:'Two people in the Leopard 60 and Okapi 97 jerseys on the steps',s:[['zaire-60',.17,.75],['zaire-97',.75,.56]]},
- {id:'arcade',a:'Red and white Chrome Stripe shirt at an arcade machine',s:[['striped-shirt',.34,.55]]},
- {id:'four',a:'Four people wearing Generation Zaire jerseys against a brick wall',s:[['zaire-60',.19,.6],['zaire-97',.83,.66]]},
- {id:'rail',a:'The back of the Okapi 97 jersey going up the stairs',s:[['zaire-97',.5,.42]]}];
+ {id:'stairs',a:'Red and white Chrome Stripe shirt from behind on a staircase',s:[['striped-shirt',.34,.64]]}];
 const $=s=>document.getElementById(s),by=id=>ALL.find(p=>p.id===id),src=(id,k)=>`img/${id}-${k}.webp`,look=k=>`img/look-${k}.webp`;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,vis=e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
 const load=u=>{const i=new Image;i.decoding='async';i.src=u;return i},ok=i=>i&&i.complete&&i.naturalWidth;
@@ -49,7 +38,7 @@ addEventListener('pointermove',e=>{if(dr&&dr.id===e.pointerId){const dx=e.client
 stage.onpointerup=e=>{if(!dr)return;const m=dr.m;dr=null;if(m){go(Math.round(want()));return}const i=hit(e.clientX);i===Math.round(cur)?open(G[i].id):(fine?open(G[i].id):go(i))};stage.onpointercancel=()=>{dr=null};
 if(fine){let ht;stage.addEventListener('pointermove',e=>{if(dr)return;clearTimeout(ht);ht=setTimeout(()=>{hover=hit(e.clientX);wake()},60)});stage.onpointerleave=()=>{clearTimeout(ht);if(hover>=0){const h=hover;hover=-1;scrollTo({top:rack.offsetTop+span()*h/(G.length-1)/1.06+1,behavior:'instant'})}}}
 $('capgo').onclick=()=>open(G[Math.round(cur)].id);
-const T=['K3TEL DIVISION','EST. 1975','BUILT FROM LEGACY','MADE FOR THE FUTURE','GENERATION ZAIRE'];$('tick').innerHTML=Array(6).fill(T.map(t=>`<span>${t}</span><span>★</span>`).join('')).join('');
+const T=['K3TEL DIVISION','EST. 1975','BUILT FROM LEGACY','MADE FOR THE FUTURE'];$('tick').innerHTML=Array(8).fill(T.map(t=>`<span>${t}</span><span>★</span>`).join('')).join('');
 
 /* ---------- looks ---------- */
 const strip=$('strip');strip.innerHTML=L.map((l,i)=>`<button type="button" data-i="${i}" aria-label="${l.a}"><img src="${look(l.id)}" alt="" loading="lazy" width="1067" height="1600"></button>`).join('');let li=-1;
@@ -110,11 +99,11 @@ $('tog').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=+b.
 const nxt=d=>{if(V.it.lk)swap('look-'+L[(V.it.i+d+L.length)%L.length].id);else{const i=ALL.indexOf(V.it.p);swap(ALL[(i+d+ALL.length)%ALL.length].id)}};$('vp').onclick=()=>nxt(-1);$('vn').onclick=()=>nxt(1);
 $('tags').onclick=$('spots').onclick=e=>{const b=e.target.closest('[data-t]');if(b)swap(b.dataset.t)};$('thumbs').onclick=e=>{const b=e.target.closest('button');if(b)V.spin?swap('look-'+b.dataset.k):pic(+b.dataset.i)};
 const swap=id=>{history.replaceState({v:1},'','#'+(id.startsWith('look-')?id:'piece-'+id));show(id)};
-function start(id){if(!item(id))return false;if(!V.on){last=document.activeElement;V.on=true;view.hidden=false;document.body.classList.add('lock');bg(true)}$('hint').style.opacity=1;show(id);$('vx').focus({preventScroll:true});return true}
+function start(id){if(!item(id))return false;clearTimeout(ct);if(!V.on){last=document.activeElement;V.on=true;view.hidden=false;document.body.classList.add('lock');bg(true)}$('hint').style.opacity=1;show(id);$('vx').focus({preventScroll:true});return true}
 const bg=o=>['main','header','footer'].forEach(s=>{const e=document.querySelector('body>'+s);if(e)e.inert=o});
 function open(id){if(start(id))history.pushState({v:1},'','#'+(id.startsWith('look-')?id:'piece-'+id))}
 function shut(){if(!V.on)return;V.on=false;view.hidden=true;P.clear();document.body.classList.remove('lock');bg(false);last?.focus?.({preventScroll:true})}
-const close=()=>{if(history.state?.v){history.back();setTimeout(()=>{if(V.on)shut()},400)}else{history.replaceState(null,'',location.pathname+location.search);shut()}};$('vx').onclick=close;
+let ct=0;const close=()=>{if(history.state?.v){history.back();ct=setTimeout(()=>{if(V.on)shut()},400)}else{history.replaceState(null,'',location.pathname+location.search);shut()}};$('vx').onclick=close;
 const idOf=()=>{const h=decodeURIComponent(location.hash.slice(1));return h.startsWith('piece-')?h.slice(6):h.startsWith('look-')?h:''};
 addEventListener('popstate',()=>{const id=idOf();id?start(id):shut()});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('saved').hidden)bag(false);else if(V.on)close()}if(!V.on)return;if(e.key==='Tab'){const f=[...view.querySelectorAll('button,canvas')].filter(b=>b.offsetParent),i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}if(document.activeElement===cv){if(/Arrow(Left|Right)/.test(e.key)&&V.spin){V.a+=e.key==='ArrowRight'?-1:1;paint()}if(e.key==='+'||e.key==='=')$('zi').click();if(e.key==='-')$('zo').click()}});
