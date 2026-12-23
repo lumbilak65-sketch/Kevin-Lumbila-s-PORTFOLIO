@@ -20,7 +20,7 @@ h2{font-weight:850;font-stretch:125%;line-height:1.02;letter-spacing:-.025em;fon
 #savedn{background:var(--ink);color:#fff;border-radius:9px;font-size:11px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px}#savedn:empty{display:none}
 .logo img{width:74px;height:auto}
 
-.rack{height:calc(100svh + 3*46svh)}
+.rack{height:calc(100svh + var(--g,3)*46svh)}
 .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column}
 .stage{position:relative;flex:1;min-height:0;touch-action:pan-y;cursor:grab;background:radial-gradient(90% 60% at 50% 45%,#fff,transparent 75%)}
 .bar{position:absolute;left:0;right:0;top:var(--bar)}.bar i{position:absolute;left:-2%;right:-2%;height:5px;border-radius:3px;background:linear-gradient(#fdfdfd,#b9bab9 45%,#77797a 80%,#a9aaa9);box-shadow:0 9px 12px -3px #0002}.bar i+i{top:-9px;height:2px;opacity:.5;box-shadow:none}
