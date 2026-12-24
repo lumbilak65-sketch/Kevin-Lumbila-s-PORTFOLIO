@@ -1,6 +1,6 @@
 {
  "v": 1,
- "rev": 1,
+ "rev": 1798142049740,
  "colors": {
   "bar": "#ffd21c",
   "page": "#f1f1ef"
@@ -22,6 +22,34 @@
    "w": 1056,
    "h": 1138,
    "t": "Hooded plaid jacket with the K3 star traced in yellow piping from the chest to the cuffs."
+  },
+  {
+   "id": "plaid-pullover-pink",
+   "type": "spin",
+   "k": "plaid-pullover-pink",
+   "n": "K3 Plaid Pullover",
+   "c": "Pink / Navy",
+   "w": 1008,
+   "h": 1090,
+   "t": "Hooded half-zip pullover in pink plaid and navy, with K3TEL lettering across the back and over both shoulders.",
+   "sw": [
+    "#f0258c",
+    "#151d3c"
+   ]
+  },
+  {
+   "id": "plaid-pullover-green",
+   "type": "spin",
+   "k": "plaid-pullover-green",
+   "n": "K3 Plaid Pullover",
+   "c": "Green / Navy",
+   "w": 1008,
+   "h": 1090,
+   "t": "Hooded half-zip pullover in green plaid and navy, with K3TEL lettering across the back and over both shoulders.",
+   "sw": [
+    "#14592e",
+    "#1b2452"
+   ]
   },
   {
    "id": "blue-tracksuit",
