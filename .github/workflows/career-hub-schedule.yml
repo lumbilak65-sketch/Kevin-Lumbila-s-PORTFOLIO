@@ -18,4 +18,5 @@ jobs:
       - env:
           URL: ${{ vars.CAREER_HUB_URL }}
           SECRET: ${{ secrets.CAREER_HUB_CRON_SECRET }}
-        run: curl --fail-with-body --silent --show-error --max-time 90 --retry 2 --retry-all-errors -H "Authorization: Bearer $SECRET" "${URL%/}/api/cron"
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 90 --retry 2 --retry-all-errors -H "Authorization: Bearer $SECRET" "${URL%/}/api/cron"

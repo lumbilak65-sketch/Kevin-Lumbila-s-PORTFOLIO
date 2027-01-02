@@ -12,7 +12,7 @@ Choose "Look around with sample data" for a tour. The applicant is made up. The 
 
 | | |
 | --- | --- |
-| **Discovers** | Reads 117 employer career sites on Greenhouse, Lever and Ashby, plus Himalayas, Jobicy, Remotive and Remote OK. USAJOBS and Adzuna turn on with free keys. |
+| **Discovers** | Reads 116 employer career sites on Greenhouse, Lever and Ashby, plus Himalayas, Jobicy, Remotive and Remote OK. USAJOBS and Adzuna turn on with free keys. |
 | **Matches** | Scores distance, pay, skills and experience, with a reason for each point. Spots citizenship and clearance requirements, and whether a remote job accepts Maryland residents. |
 | **Tailors** | Reorders your résumé for each posting, builds a clean PDF, then reads it back to confirm software can parse it. |
 | **Applies** | Prepares strong matches within a daily limit. A helper on your computer submits approved ones and stops when a form needs a person. |
