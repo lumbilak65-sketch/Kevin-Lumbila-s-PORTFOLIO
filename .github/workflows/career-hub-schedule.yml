@@ -1,0 +1,21 @@
+name: Career Hub hourly searches
+
+# Asks the hosted edition to run searches that are due. Does nothing until CAREER_HUB_URL is set.
+# Setup: projects/career-hub/platform/docs/DEPLOY.md
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  tick:
+    if: vars.CAREER_HUB_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          URL: ${{ vars.CAREER_HUB_URL }}
+          SECRET: ${{ secrets.CAREER_HUB_CRON_SECRET }}
+        run: curl --fail-with-body --silent --show-error --max-time 90 --retry 2 --retry-all-errors -H "Authorization: Bearer $SECRET" "${URL%/}/api/cron"

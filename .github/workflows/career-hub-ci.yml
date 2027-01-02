@@ -1,0 +1,51 @@
+name: Career Hub tests
+
+on:
+  push:
+    paths: ['projects/career-hub/platform/**', 'projects/career-hub/feed/**', '.github/workflows/career-hub-ci.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: projects/career-hub/platform
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: career_test }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/career_test
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/career_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: projects/career-hub/platform/package-lock.json }
+      - run: npm ci
+      - run: npm run db:migrate
+      - name: Migration matches the Prisma schema
+        run: npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code
+        continue-on-error: true
+      - run: npm test
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+  sources:
+    # Reads the real job sources without publishing, so a broken connector shows up here first.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node --test projects/career-hub/feed/feed.test.mjs
+      - run: node projects/career-hub/feed/discover.mjs jobs.json

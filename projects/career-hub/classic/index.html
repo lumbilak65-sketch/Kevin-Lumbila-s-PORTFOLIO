@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Career Studio</title>
+<meta name="description" content="IT openings posted in the last seven days, with a private place to prepare and track each application. Built by Kevin Lumbila.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#jobs">Career Studio</a>
+  <nav aria-label="Main">
+    <a href="#jobs" data-tab="jobs">Jobs</a>
+    <a href="#applications" data-tab="applications">Applications</a>
+    <a href="#answers" data-tab="answers">Answers</a>
+    <a href="#about" data-tab="about">How it works</a>
+  </nav>
+  <button class="lock" id="lock" type="button">Unlock</button>
+</header>
+<div class="sample-bar" id="sample-bar" hidden>
+  <p>You're using a sample applicant. Nothing you type here is saved.</p>
+  <button class="text-button" id="sample-end" type="button">Leave the sample</button>
+</div>
+<main id="main" tabindex="-1"><p class="loading">Loading this week's openings…</p></main>
+<footer class="foot">
+  <a href="../../../#project-career-studio">Kevin Lumbila's portfolio</a>
+  <a href="https://github.com/lumbilak65-sketch/Kevin-Lumbila-s-PORTFOLIO/tree/main/projects/career-hub">Source code on GitHub</a>
+</footer>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="loading">Career Studio needs JavaScript to load the job list.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

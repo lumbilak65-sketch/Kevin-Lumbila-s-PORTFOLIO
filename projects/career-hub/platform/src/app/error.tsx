@@ -1,0 +1,2 @@
+'use client';
+export default function ErrorPage({ reset }: { error: Error; reset: () => void }) { return <main id="main" className="grid min-h-dvh content-center justify-items-start gap-4 px-6 lg:px-24"><h1>This page stopped working</h1><p className="text-dim">Your data is safe. Try the page again, or reload the browser.</p><button className="btn btn-main" onClick={reset}>Try again</button></main>; }

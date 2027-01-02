@@ -1,0 +1,269 @@
+// Row level security is switched on for every table in the first migration, with no policies, so Supabase's public
+// data API can read nothing. The app connects as the table owner and filters by user in every query.
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Sign-in tables, in the shape Better Auth expects
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  role          String?   @default("user")
+  banned        Boolean?  @default(false)
+  banReason     String?
+  banExpires    DateTime?
+  sessions      Session[]
+  accounts      Account[]
+  settings      UserSettings?
+  applications  Application[]
+  resumes       Resume[]
+  documents     Document[]
+  searches      SavedSearch[]
+  runs          SearchRun[]
+  notices       Notice[]
+  tokens        ApiToken[]
+  aiUsage       AiUsage[]
+  @@map("user")
+}
+
+model Session {
+  id             String   @id
+  expiresAt      DateTime
+  token          String   @unique
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  ipAddress      String?
+  userAgent      String?
+  impersonatedBy String?
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  @@index([identifier])
+  @@map("verification")
+}
+
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+  @@map("rate_limit")
+}
+
+// One person's workspace
+model UserSettings {
+  userId  String @id
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  prefs   Json
+  profile Json
+  auto    Json
+  @@map("user_settings")
+}
+
+model Application {
+  id        String    @id
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobId     String
+  job       Json // the posting as it was when saved, so it survives the employer taking it down
+  stage     String
+  position  Float
+  notes     String    @default("")
+  nextStep  String    @default("")
+  due       String?
+  score     Int
+  history   Json
+  packet    Json?
+  appliedAt DateTime?
+  createdAt DateTime
+  updatedAt DateTime
+  @@unique([userId, jobId])
+  @@index([userId, stage])
+  @@map("application")
+}
+
+model Resume {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  text      String
+  primary   Boolean
+  report    Json
+  createdAt DateTime
+  @@index([userId])
+  @@map("resume")
+}
+
+model Document {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String
+  jobId     String
+  title     String
+  body      String
+  prep      Json?
+  engine    String
+  createdAt DateTime
+  @@index([userId])
+  @@map("document")
+}
+
+model SavedSearch {
+  id          String    @id
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String
+  cadence     String
+  query       Json
+  enabled     Boolean
+  nextRunAt   DateTime
+  lastRunAt   DateTime?
+  lastFound   Int?
+  seen        String[]
+  lockedUntil DateTime?
+  @@index([enabled, nextRunAt])
+  @@index([userId])
+  @@map("saved_search")
+}
+
+model SearchRun {
+  id          String    @id
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  searchId    String?
+  name        String
+  trigger     String
+  status      String
+  attempt     Int
+  startedAt   DateTime
+  finishedAt  DateTime?
+  found       Int
+  fresh       Int
+  events      Json
+  nextRetryAt DateTime?
+  @@index([userId, startedAt])
+  @@index([status, nextRetryAt])
+  @@map("search_run")
+}
+
+model Notice {
+  id     String   @id
+  userId String
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind   String
+  title  String
+  body   String
+  href   String?
+  read   Boolean
+  at     DateTime
+  @@index([userId, at])
+  @@map("notice")
+}
+
+model ApiToken {
+  id         String    @id
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hash       String    @unique
+  hint       String
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+  @@index([userId])
+  @@map("api_token")
+}
+
+model AiUsage {
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  day    String
+  calls  Int    @default(0)
+  input  Int    @default(0)
+  output Int    @default(0)
+  @@id([userId, day])
+  @@map("ai_usage")
+}
+
+// Shared by everyone
+model Job {
+  id         String   @id
+  title      String
+  company    String
+  family     String
+  places     String[]
+  remote     Boolean
+  posted     DateTime
+  url        String
+  source     String
+  data       Json // pay, requirements, residency and skills
+  text       String
+  firstSeen  DateTime @default(now())
+  lastSeen   DateTime
+  @@index([lastSeen, posted])
+  @@map("job")
+}
+
+model SourceState {
+  name    String    @id
+  ok      Boolean
+  checked DateTime?
+  count   Int       @default(0)
+  note    String?
+  @@map("source_state")
+}
+
+model Lease {
+  name  String   @id
+  until DateTime
+  @@map("lease")
+}
+
+model AuditLog {
+  id     String   @id
+  at     DateTime @default(now())
+  actor  String
+  action String
+  target String?
+  @@index([at])
+  @@map("audit_log")
+}

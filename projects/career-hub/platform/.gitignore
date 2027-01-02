@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env
+.env.*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+src/generated
+test-results
+playwright-report

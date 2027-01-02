@@ -1,0 +1,37 @@
+1:"$Sreact.fragment"
+4:"/Kevin-Lumbila-s-PORTFOLIO/projects/career-hub/assets/static/chunks/12zzghlqdi8c5.js"
+5:"/Kevin-Lumbila-s-PORTFOLIO/projects/career-hub/assets/static/chunks/1ooyf7_c8i-lo.js"
+6:"/Kevin-Lumbila-s-PORTFOLIO/projects/career-hub/assets/static/chunks/10-20lrny8k9u.js"
+7:"/Kevin-Lumbila-s-PORTFOLIO/projects/career-hub/assets/static/chunks/3ml1edkg1r89l.js"
+8:I[33317,["$4","$5","$6","$7"],"Shell"]
+9:I[39756,["$4"],"default"]
+a:I[37457,["$4"],"default"]
+b:"/Kevin-Lumbila-s-PORTFOLIO/projects/career-hub/assets/static/chunks/2-ue40fbvxqhl.js"
+c:I[22016,["$4","$b"],""]
+10:I[47257,["$4"],"ClientPageRoot"]
+11:"/Kevin-Lumbila-s-PORTFOLIO/projects/career-hub/assets/static/chunks/3e4-_m_zhha7f.js"
+12:I[44371,["$4","$5","$6","$7","$11"],"default"]
+15:I[97367,["$4"],"OutletBoundary"]
+16:"$Sreact.suspense"
+18:"ViewportBoundary"
+19:I[97367,["$4"],"$18"]
+1b:"MetadataBoundary"
+1c:I[97367,["$4"],"$1b"]
+1e:I[68027,["$4"],"default",1]
+:HL["/Kevin-Lumbila-s-PORTFOLIO/projects/career-hub/assets/static/chunks/3fect72qjx1pc.css","style"]
+:HC["/",""]
+e:X
+f:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L10",null,{"Component":"$12","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@13","$@14"]}}],[["$","script","script-0",{"src":"/Kevin-Lumbila-s-PORTFOLIO/projects/career-hub/assets/static/chunks/3e4-_m_zhha7f.js","async":true,"nonce":"$undefined"}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":"automation","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$La",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$e"},"c":"$Qf"}]]
+3:[["children",{"s":"(hub)","h":512,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/Kevin-Lumbila-s-PORTFOLIO/projects/career-hub/assets/static/chunks/1ooyf7_c8i-lo.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/Kevin-Lumbila-s-PORTFOLIO/projects/career-hub/assets/static/chunks/10-20lrny8k9u.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/Kevin-Lumbila-s-PORTFOLIO/projects/career-hub/assets/static/chunks/3ml1edkg1r89l.js","async":true,"nonce":"$undefined"}]],["$","$L8",null,{"children":["$","$L9",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$La",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"id":"main","className":"grid min-h-dvh content-center justify-items-start gap-4 px-6 lg:px-24","children":[["$","h1",null,{"children":"This stop doesn’t exist"}],["$","p",null,{"className":"text-dim","children":"The page may have moved, or the address has a typo."}],["$","$Lc",null,{"href":"/","className":"btn btn-main","children":"Go to the start"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}],"p":false,"v":null},"c":"$Qd"}]]
+0:{"P":null,"c":["","automation",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Kevin-Lumbila-s-PORTFOLIO/projects/career-hub/assets/static/chunks/3fect72qjx1pc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/Kevin-Lumbila-s-PORTFOLIO/projects/career-hub/assets/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],"$L2"]}],"p":false,"v":null},"c":"$Q3"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[["$","link","0",{"rel":"stylesheet","href":"/Kevin-Lumbila-s-PORTFOLIO/projects/career-hub/assets/static/chunks/3fect72qjx1pc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"tPxM3ALI3swAOAThFGdN_"}
+1f:"/Kevin-Lumbila-s-PORTFOLIO/projects/career-hub/assets/static/chunks/0_e8ek5cm1obj.js"
+20:I[58298,["$4","$1f"],"default"]
+e:C
+2:["$","html",null,{"lang":"en","children":["$","body",null,{"children":[["$","a",null,{"href":"#main","className":"sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 btn btn-main","children":"Skip to content"}],["$","$L9",null,{"parallelRouterKey":"children","error":"$20","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/Kevin-Lumbila-s-PORTFOLIO/projects/career-hub/assets/static/chunks/0_e8ek5cm1obj.js","async":true,"nonce":"$undefined"}]],"template":["$","$La",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"id":"main","className":"grid min-h-dvh content-center justify-items-start gap-4 px-6 lg:px-24","children":[["$","h1",null,{"children":"This stop doesn’t exist"}],["$","p",null,{"className":"text-dim","children":"The page may have moved, or the address has a typo."}],["$","$Lc",null,{"href":"/","className":"btn btn-main","children":"Go to the start"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]
+13:{}
+14:"$f:0:1:d:r:props:children:0:props:serverProvidedParams:params"
+1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#0c1a1f"}]]
+21:I[27201,["$4"],"IconMark"]
+17:null
+1d:[["$","title","0",{"children":"Career Hub"}],["$","meta","1",{"name":"description","content":"Finds jobs that fit, tailors your résumé honestly, and keeps every application moving. Built by Kevin Lumbila."}],["$","link","2",{"rel":"icon","href":"/Kevin-Lumbila-s-PORTFOLIO/projects/career-hub/icon.svg?icon.0zb455-edoevw.svg","sizes":"any","type":"image/svg+xml"}],["$","$L21","3",{}]]

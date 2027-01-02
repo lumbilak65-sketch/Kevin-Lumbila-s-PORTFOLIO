@@ -1,4 +1,4 @@
-name: Career Studio job feed
+name: Career Hub job feed
 
 # Checks public job APIs every hour and publishes jobs.json to the career-data branch.
 # Uses only GitHub's own runner and token: no paid services, no AI service, no secrets required.
@@ -7,8 +7,11 @@ on:
     - cron: '23 * * * *'
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'projects/career-hub/feed/**'
+      - 'projects/career-hub/platform/src/core/**'
+      - 'projects/career-hub/platform/sources.json'
       - '.github/workflows/career-feed.yml'
 
 permissions:
@@ -25,7 +28,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: projects/career-hub/feed
+          sparse-checkout: |
+            projects/career-hub/feed
+            projects/career-hub/platform/src/core
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - name: Test
         run: node --test projects/career-hub/feed/feed.test.mjs
       - name: Get the last feed
@@ -36,6 +44,8 @@ jobs:
         env:
           USAJOBS_KEY: ${{ secrets.USAJOBS_KEY }}
           USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
         run: node projects/career-hub/feed/discover.mjs out/jobs.json previous.json
       - name: Publish
         # The branch holds one commit that is replaced each time, so the repository does not grow.
