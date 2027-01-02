@@ -60,6 +60,7 @@ describe('the whole journey', () => {
   it('reads an uploaded résumé and refuses other files', async () => {
     const r = await a.call('POST', 'resumes', upload()); expect(r.body.primary).toBe(true);
     expect((await a.call('GET', 'settings')).body.profile.answers.email).toBe('jordan.sample@example.com');
+    await a.call('POST', 'resumes', upload(RESUME, 'newer.txt')); expect((await a.call('GET', 'resumes')).body.filter((r: any) => r.primary).map((r: any) => r.name)).toEqual(['newer.txt']);
     expect((await a.call('POST', 'resumes', upload('\u0000MZ', 'x.exe'))).status).toBe(400); expect((await a.call('POST', 'resumes', upload('%PDF-nonsense', 'x.pdf'))).status).toBe(400);
   });
   it('prepares, then insists on answers before approving', async () => {

@@ -8,7 +8,7 @@ const words = (s: string) => (s.toLowerCase().match(/[a-z][a-z+#.]{3,}/g) || [])
 function relevance(job: Job) {
   const wanted = skillsIn(`${job.title}\n${job.text}`), freq = new Map<string, number>();
   for (const w of words(job.text)) freq.set(w, (freq.get(w) || 0) + 1);
-  return { wanted, score: (t: string) => wanted.filter(s => hasSkill(t, s)).length * 4 + [...new Set(words(t))].reduce((n, w) => n + Math.min(2, freq.get(w) || 0) * .5, 0) };
+  return { wanted, score: (t: string) => wanted.filter(s => hasSkill(t, s)).length * 4 + [...new Set(words(t))].reduce((n, w) => n + Math.min(2, freq.get(w) || 0) * .5, 0) + (/\d%|\b\d{2,}/.test(t) ? 5 : 0) }; // results with numbers stay near the top
 }
 /** Moves the most relevant bullets up inside each role. Headings and dates stay where they are. */
 function sortBullets(lines: ResumeLine[], score: (t: string) => number): { lines: ResumeLine[]; moved: number } {
@@ -20,12 +20,12 @@ function sortBullets(lines: ResumeLine[], score: (t: string) => number): { lines
 }
 /** Puts matching skills first inside each skills line, such as "Tools: Jira, ServiceNow". */
 function sortSkillLine(t: string, wanted: string[]): string {
-  const m = t.match(/^([^:]{2,40}:\s*)?(.+)$/)!, sep = (m[2].match(/\s*[|•·;]\s*/) && !m[2].includes(',')) ? /\s*[|•·;]\s*/ : /,\s*(?![^(]*\))/;
+  const m = t.match(/^([^:]{2,40}:\s*)?(.+)$/)!, sep = /\s[|•·]\s/.test(m[2]) ? /\s*[|•·;]\s*/ : /,\s*(?![^(]*\))/;
   const items = m[2].split(sep).map(s => s.trim()).filter(Boolean);
   if (items.length < 3) return t;
   const end = /\.$/.test(items[items.length - 1]); if (end) items[items.length - 1] = items[items.length - 1].slice(0, -1);
   const hit = (s: string) => wanted.some(w => hasSkill(s, w));
-  return (m[1] || '') + [...items.filter(hit), ...items.filter(s => !hit(s))].join(', ') + (end ? '.' : '');
+  return (m[1] || '') + [...items.filter(hit), ...items.filter(s => !hit(s))].join(/\s[|•·]\s/.test(m[2]) ? ' • ' : ', ') + (end ? '.' : '');
 }
 
 const coverageOf = (text: string, wanted: string[]) => wanted.length ? Math.round(wanted.filter(s => hasSkill(text, s)).length / wanted.length * 100) : 100;

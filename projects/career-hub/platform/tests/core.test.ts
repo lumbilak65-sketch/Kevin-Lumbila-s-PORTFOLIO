@@ -138,6 +138,12 @@ describe('résumé', () => {
     const t = RESUME.replace('\nEducation\n', '\nCERTIFICATIONS & EDUCATION\n');
     expect(tailorResume(t, job()).doc.sections.map(s => s.title)).toContain('CERTIFICATIONS & EDUCATION'); expect(analyzeResume(t).checks.find(c => c.label.startsWith('Education'))!.ok).toBe(true);
   });
+  it('handles page headers, wrapped skill lists and capitals, and stays on two pages', async () => {
+    const long = `SAM SAMPLE • IT SUPPORT Page 1 of 2\nSAM SAMPLE\nJunior IT Support Specialist | AWS Certified\nSilver Spring, MD • 301-555-0142 • sam@example.com\nCORE COMPETENCIES\nIdentity & Access: Okta • SSO • Active Directory •\nSharePoint • Citrix\nCloud: AWS (IAM, Lambda, S3)\n· Python · Terraform\nEXPERIENCE\nTechnician | Acme — Oct 2023 – Sep 2026\n${Array.from({ length: 44 }, (_, i) => `• Resolved issue number ${i} for employees using ServiceNow and wrote clear notes so that the next person could follow every step without asking again.`).join('\n')}`;
+    const d = parseResume(long); expect(d.name).toBe('SAM SAMPLE'); expect(d.headline).toBe('Junior IT Support Specialist | AWS Certified'); expect(answersFrom(long)).toMatchObject({ first: 'Sam', last: 'Sample' });
+    expect(d.sections[0].lines.map(l => l.text)).toEqual(['Identity & Access: Okta • SSO • Active Directory • SharePoint • Citrix', 'Cloud: AWS (IAM, Lambda, S3) · Python · Terraform']);
+    const { getDocumentProxy } = await import('unpdf'); expect((await getDocumentProxy(await resumePdf(d))).numPages).toBe(2);
+  });
   it('rejects rewrites that invent things', () => {
     const src = 'Resolved tickets in Zendesk for 70 employees';
     expect(isFaithful('Resolved Zendesk tickets for 70 employees', src, RESUME)).toBe(true);

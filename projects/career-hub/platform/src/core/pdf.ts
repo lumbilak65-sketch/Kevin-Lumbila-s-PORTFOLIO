@@ -8,16 +8,22 @@ function clean(s: string, font: PDFFont): string {
 }
 
 /** One column, real text, standard fonts, no tables, no text boxes: the layout applicant tracking systems read best. */
-export async function resumePdf(d: ResumeDoc, size = 10.5): Promise<Uint8Array> {
+export async function resumePdf(d: ResumeDoc): Promise<Uint8Array> {
+  // Two pages at most. Type shrinks a little at a time and never below 9 point; anything longer runs on rather than being cut.
+  let last!: PDFDocument;
+  for (const [size, M, k] of [[10.5, 54, 1.36], [10, 50, 1.32], [9.5, 46, 1.29], [9, 43, 1.26], [9, 40, 1.2]]) { last = await layout(d, size, M, k); if (last.getPageCount() <= 2) break; }
+  return last.save();
+}
+async function layout(d: ResumeDoc, size: number, M: number, k: number): Promise<PDFDocument> {
   const pdf = await PDFDocument.create(), body = await pdf.embedFont(StandardFonts.Helvetica), bold = await pdf.embedFont(StandardFonts.HelveticaBold);
   pdf.setTitle(`${d.name} resume`); pdf.setAuthor(d.name);
-  const W = 612, H = 792, M = 54, lead = size * 1.36; let page = pdf.addPage([W, H]), y = H - M;
+  const W = 612, H = 792, lead = size * k; let page = pdf.addPage([W, H]), y = H - M;
   const room = (h: number) => { if (y - h < M) { page = pdf.addPage([W, H]); y = H - M; } };
   const put = (t: string, o: { font?: PDFFont; size?: number; x?: number; hang?: string } = {}) => {
     const f = o.font ?? body, s = o.size ?? size, x = o.x ?? M, max = W - M - x, lines: string[] = []; let line = '';
     for (const w of clean(t, f).split(/\s+/)) { const next = line ? `${line} ${w}` : w; if (line && f.widthOfTextAtSize(next, s) > max) { lines.push(line); line = w; } else line = next; }
     if (line) lines.push(line);
-    lines.forEach((l, i) => { room(s * 1.36); y -= s * 1.36; if (o.hang && !i) page.drawText(o.hang, { x: x - 11, y, size: s, font: f }); page.drawText(l, { x, y, size: s, font: f, color: rgb(.08, .08, .08) }); });
+    lines.forEach((l, i) => { room(s * k); y -= s * k; if (o.hang && !i) page.drawText(o.hang, { x: x - 11, y, size: s, font: f }); page.drawText(l, { x, y, size: s, font: f, color: rgb(.08, .08, .08) }); });
   };
   put(d.name, { font: bold, size: 19 }); if (d.headline) put(d.headline, { font: bold, size: size + .5 }); if (d.contact.length) put(d.contact.join(' | '));
   for (const s of d.sections) {
@@ -30,7 +36,7 @@ export async function resumePdf(d: ResumeDoc, size = 10.5): Promise<Uint8Array> 
       put(l.text, { x: l.bullet ? M + 14 : M, hang: l.bullet ? '•' : undefined, font: role ? bold : body });
     });
   }
-  return pdf.save();
+  return pdf;
 }
 export async function letterPdf(text: string): Promise<Uint8Array> {
   const pdf = await PDFDocument.create(), f = await pdf.embedFont(StandardFonts.Helvetica); let page = pdf.addPage([612, 792]), y = 720;

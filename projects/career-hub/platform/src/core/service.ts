@@ -165,7 +165,9 @@ export function createService(store: Store): Api & { runDue(now?: Date): Promise
     async addResume(name, text) {
       const had = await store.list('resumes');
       if (had.length >= 10) throw new UserError('You have 10 résumés. Delete one to add another.');
-      const r: Resume = { id: uid(), name: name.slice(0, 120), text: text.slice(0, 40000), primary: !had.some(x => x.primary), createdAt: stamp(), report: analyzeResume(text) };
+      const r: Resume = { id: uid(), name: name.slice(0, 120), text: text.slice(0, 40000), primary: true, createdAt: stamp(), report: analyzeResume(text) };
+      // The newest résumé is the one in use. Older ones stay, and can be switched back.
+      for (const o of had) if (o.primary) await store.put('resumes', { ...o, primary: false });
       await store.put('resumes', r);
       const { profile } = await store.settings(), found = answersFrom(text);
       // Fills blanks only. Anything already typed stays as it is.

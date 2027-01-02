@@ -26,5 +26,15 @@ type Item = { str: string; x: number; y: number; width: number; height?: number;
 function lines(items: Item[]): string {
   const rows: Item[][] = [];
   for (const it of items) { if (!it.str.trim()) continue; const last = rows[rows.length - 1]; if (last && Math.abs(last[0].y - it.y) < 3) last.push(it); else rows.push([it]); }
-  return rows.map(r => { let s = '', end = 0; for (const it of r.sort((a, b) => a.x - b.x)) { s += (s && it.x - end > 1 && !/\s$/.test(s) ? ' ' : '') + it.str; end = it.x + it.width; } return s; }).join('\n');
+  // Some editors write a line out of order. One that jumps back up the left margin goes where the eye sees it.
+  // A right-hand column also jumps up, but it doesn't start at the left, so it keeps its own order.
+  const left = Math.min(...rows.map(r => Math.min(...r.map(i => i.x)))), sorted: Item[][] = [];
+  for (const r of rows) {
+    const last = sorted[sorted.length - 1], x = Math.min(...r.map(i => i.x));
+    let at = -1;
+    // Goes right after the closest line above it on the page.
+    if (last && r[0].y > last[0].y + 3 && x - left < 40) sorted.forEach((o, i) => { if (o[0].y > r[0].y && Math.min(...o.map(t => t.x)) - left < 120 && (at < 0 || o[0].y <= sorted[at][0].y)) at = i; });
+    if (at >= 0) sorted.splice(at + 1, 0, r); else sorted.push(r);
+  }
+  return sorted.map(r => { let s = '', end = 0; for (const it of r.sort((a, b) => a.x - b.x)) { s += (s && it.x - end > 1 && !/\s$/.test(s) ? ' ' : '') + it.str; end = it.x + it.width; } return s; }).join('\n');
 }
